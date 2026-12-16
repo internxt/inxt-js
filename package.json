@@ -1,7 +1,7 @@
 {
   "name": "@internxt/inxt-js",
   "author": "Internxt <hello@internxt.com>",
-  "version": "3.3.6",
+  "version": "3.4.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/internxt/inxt-js.git"
