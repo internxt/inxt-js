@@ -6,26 +6,19 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: npm-publish
     permissions:
       contents: read
       id-token: write
-      packages: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24.x'
-
-      - run: |
-          echo "@internxt:registry=https://npm.pkg.github.com/" > .npmrc
-          echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> .npmrc
+          registry-url: 'https://registry.npmjs.org/'
+          cache: npm
 
       - run: npm ci
       - run: npm run build
-
-      # Change the registry to npmjs (to publish)
-      - run: |
-          echo "registry=https://registry.npmjs.org/" > .npmrc
-          echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" >> .npmrc
 
       - run: npm publish --scope=@internxt --access public
