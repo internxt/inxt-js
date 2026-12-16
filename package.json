@@ -44,7 +44,7 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@internxt/sdk": "1.16.2",
+    "@internxt/sdk": "1.30.0",
     "async": "^3.2.6",
     "axios": "^1.22.0",
     "bip39": "^3.1.2",
