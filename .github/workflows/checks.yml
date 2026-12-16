@@ -17,16 +17,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24.x'
-          cache: yarn
+          cache: npm
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: npm ci
 
       - name: Run Typescript compiler
-        run: yarn type-check
+        run: npm run type-check
 
       - name: Run Prettier
-        run: yarn format
+        run: npm run format
 
       - name: Run Eslint
-        run: yarn lint
+        run: npm run lint

@@ -20,8 +20,8 @@ jobs:
           echo "@internxt:registry=https://npm.pkg.github.com/" > .npmrc
           echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> .npmrc
 
-      - run: yarn install --frozen-lockfile
-      - run: yarn run build
+      - run: npm ci
+      - run: npm run build
 
       # Change the registry to npmjs (to publish)
       - run: |
