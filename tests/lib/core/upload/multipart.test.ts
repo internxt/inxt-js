@@ -4,7 +4,7 @@ import { request } from 'undici';
 import { uploadParts } from '../../../../src/lib/core/upload/multipart';
 import { ProgressNotifier } from '../../../../src/lib/utils/streams/ProgressNotifier';
 
-vi.mock('undici');
+vi.mock('undici', () => ({ request: vi.fn() }));
 
 const mockRequest = vi.mocked(request);
 
